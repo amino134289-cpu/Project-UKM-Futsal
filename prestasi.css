@@ -197,11 +197,6 @@ a:focus-visible {
   border-bottom: 1px solid var(--line-strong);
 }
 
-/* Pembungkus tombol Gabung di navbar: tidak ikut mengecil */
-.site-header > p {
-  flex: none;
-}
-
 /* Logo + nama UKM di kiri navbar */
 .brand {
   display: flex;
@@ -224,42 +219,15 @@ a:focus-visible {
   line-height: 1.2;
 }
 
-/* Daftar menu (Beranda, Tentang Kami, Kegiatan, Prestasi): berjajar ke samping */
-.main-nav ul {
-  display: flex;
-  align-items: center;
-  gap: 24px;                        /* jarak antar menu */
-  list-style: none;
-}
-
-/* Tiap link menu */
-.main-nav a {
-  display: inline-block;
-  padding: 4px 0;
-  font-size: 14px;
-  border-bottom: 2px solid transparent;
-  transition: border-color .15s ease;
-}
-
-/* Efek saat kursor di atas menu: muncul garis bawah */
-.main-nav a:hover {
-  border-bottom-color: currentColor;
-}
-
-/* Menu halaman yang sedang dibuka: ditebalkan */
-.main-nav a[aria-current="page"] {
-  font-weight: 700;
-}
-
 /* Navbar biru gelap (dipakai di Beranda dan Prestasi): tulisan jadi putih */
 .site-header.is-dark {
-  background: var(#ffffff);
-  color: #FFFFFF;
+  background: var(--navy);
+  color: #ffffff;
 }
 
 /* Tombol Gabung di navbar gelap: bingkai abu terang agar terlihat */
 .site-header.is-dark .btn {
-  border-color: #E6E6E6;
+  border-color: #ffffff;
 }
 
 /* Navbar khusus Beranda: lebih tinggi karena logonya lebih besar (sesuai Figma) */
@@ -305,19 +273,6 @@ a:focus-visible {
   .site-header.is-home .brand img {
     width: 48px;
     height: 48px;
-  }
-
-  /* Menu: pindah ke baris sendiri dan bisa digeser ke samping kalau tidak muat */
-  .main-nav {
-    order: 3;
-    flex-basis: 100%;
-    overflow-x: auto;
-  }
-
-  /* Daftar menu: jarak dirapatkan, tidak turun baris */
-  .main-nav ul {
-    gap: 18px;
-    white-space: nowrap;
   }
 }
 
@@ -420,8 +375,7 @@ a:focus-visible {
 
 /* Bingkai saat link footer dipilih lewat keyboard: kuning agar terlihat di latar gelap */
 .footer-nav a:focus-visible,
-.footer-contact a:focus-visible,
-.footer-brand a:focus-visible {
+.footer-contact a:focus-visible {
   outline-color: var(--yellow);
 }
 
@@ -520,11 +474,6 @@ a:focus-visible {
 .page-hero p {
   font-size: 18px;
   line-height: 1.3;
-}
-
-/* Menu lokal di dalam header halaman: disembunyikan karena tidak ada di Figma */
-.page-hero nav {
-  display: none;
 }
 
 /* Mobile: header halaman dibuat lebih ramping */
@@ -628,80 +577,58 @@ a:focus-visible {
   align-items: center;
 }
 
-.footer-logos img {
-  height: 45px; /* Sesuaikan tinggi gambar agar seragam */
-  width: auto;
-}
-
 
 /* ==========================================================
    PENYESUAIAN BOOTSTRAP NAVBAR (ditambahkan di akhir file)
    Dimuat setelah Bootstrap, jadi aturan di sini menang.
-   Bagian ini SAMA di keempat file CSS (kecuali catatan .card).
    ========================================================== */
 
 /* Navbar: tinggi mengikuti isi (hamburger bisa membuka ke bawah),
-   padding kiri-kanan tetap memakai --pad-x milik Anda.
-   Warna default = navbar putih (teks gelap). */
+   padding kiri-kanan tetap memakai --pad-x milik Anda */
 .site-header.navbar {
   height: auto;
   min-height: 80px;
   flex-wrap: wrap;
   row-gap: 0;
-  --bs-navbar-color: var(--ink);
-  --bs-navbar-hover-color: var(--soft);
-  --bs-navbar-active-color: var(--ink);
-  --bs-navbar-brand-color: var(--ink);
-  --bs-navbar-brand-hover-color: var(--ink);
-}
-
-/* Navbar gelap (Beranda, Prestasi): teks putih, hover kuning */
-.site-header.is-dark.navbar {
-  --bs-navbar-color: #000000;
+  --bs-navbar-color: #ffffff;
   --bs-navbar-hover-color: var(--yellow);
   --bs-navbar-active-color: #ffffff;
-  --bs-navbar-brand-color: #000000;
-  --bs-navbar-brand-hover-color: #ffffff;
 }
 
 .site-header.is-home.navbar {
   min-height: 102px;
 }
 
-/* Brand: hapus margin/padding bawaan Bootstrap */
-.site-header .navbar-brand {
-  margin-right: 0;
-  padding: 0;
-}
-
-/* Link menu: tampilan seperti desain lama */
+/* Kembalikan tampilan link menu seperti desain lama */
 .site-header .navbar-nav .nav-link {
   padding: 4px 0;
   font-size: 14px;
   border-bottom: 2px solid transparent;
-  transition: border-color .15s ease, color .15s ease;
+  transition: border-color .15s ease;
 }
 
 .site-header .navbar-nav .nav-link:hover {
   border-bottom-color: currentColor;
 }
 
-/* Menu halaman yang sedang dibuka: ditebalkan */
 .site-header .navbar-nav .nav-link[aria-current="page"] {
   font-weight: 700;
 }
 
-/* Tombol hamburger */
-.site-header .navbar-toggler {
-  border-color: var(--line-strong);
+/* Hapus margin bawaan Bootstrap pada brand */
+.site-header .navbar-brand {
+  margin-right: 0;
+  padding: 0;
+  color: #ffffff;
 }
 
-.site-header.is-dark .navbar-toggler {
+/* Tombol hamburger: bingkai putih agar terlihat di latar biru gelap */
+.site-header .navbar-toggler {
   border-color: rgba(255, 255, 255, .6);
 }
 
-/* Tablet & mobile (di bawah 992px): menu terbuka rapi di bawah logo */
-@media (max-width: 991.98px) {
+/* Mobile: menu terbuka rapi di bawah logo */
+@media (max-width: 767.98px) {
   .site-header.navbar {
     padding-top: 12px;
     padding-bottom: 12px;

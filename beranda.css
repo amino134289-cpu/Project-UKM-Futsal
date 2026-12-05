@@ -197,11 +197,6 @@ a:focus-visible {
   border-bottom: 1px solid var(--line-strong);
 }
 
-/* Pembungkus tombol Gabung di navbar: tidak ikut mengecil */
-.site-header > p {
-  flex: none;
-}
-
 /* Logo + nama UKM di kiri navbar */
 .brand {
   display: flex;
@@ -222,33 +217,6 @@ a:focus-visible {
 .brand strong {
   font-weight: 700;
   line-height: 1.2;
-}
-
-/* Daftar menu (Beranda, Tentang Kami, Kegiatan, Prestasi): berjajar ke samping */
-.main-nav ul {
-  display: flex;
-  align-items: center;
-  gap: 24px;                        /* jarak antar menu */
-  list-style: none;
-}
-
-/* Tiap link menu */
-.main-nav a {
-  display: inline-block;
-  padding: 4px 0;
-  font-size: 14px;
-  border-bottom: 2px solid transparent;
-  transition: border-color .15s ease;
-}
-
-/* Efek saat kursor di atas menu: muncul garis bawah */
-.main-nav a:hover {
-  border-bottom-color: currentColor;
-}
-
-/* Menu halaman yang sedang dibuka: ditebalkan */
-.main-nav a[aria-current="page"] {
-  font-weight: 700;
 }
 
 /* Navbar biru gelap (dipakai di Beranda dan Prestasi): tulisan jadi putih */
@@ -305,19 +273,6 @@ a:focus-visible {
   .site-header.is-home .brand img {
     width: 48px;
     height: 48px;
-  }
-
-  /* Menu: pindah ke baris sendiri dan bisa digeser ke samping kalau tidak muat */
-  .main-nav {
-    order: 3;
-    flex-basis: 100%;
-    overflow-x: auto;
-  }
-
-  /* Daftar menu: jarak dirapatkan, tidak turun baris */
-  .main-nav ul {
-    gap: 18px;
-    white-space: nowrap;
   }
 }
 
@@ -420,8 +375,7 @@ a:focus-visible {
 
 /* Bingkai saat link footer dipilih lewat keyboard: kuning agar terlihat di latar gelap */
 .footer-nav a:focus-visible,
-.footer-contact a:focus-visible,
-.footer-brand a:focus-visible {
+.footer-contact a:focus-visible {
   outline-color: var(--yellow);
 }
 
@@ -716,82 +670,99 @@ a:focus-visible {
   color: #FFFFFF;
 }
 
-/* Dua kartu prestasi berdampingan */
-.prestasi-list {
+/* Dua kartu prestasi berdampingan (isi kartu sama dengan halaman Prestasi) */
+.prestasi-home .achievement-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);   /* 2 kolom sama lebar */
-  gap: 64px;                               /* jarak antar kartu */
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  gap: 24px 64px;                 /* jarak antar kartu */
+  width: 100%;
+}
+
+/* Kartu putih di atas latar biru gelap: tulisan kembali gelap */
+.prestasi-home .achievement {
+  color: var(--ink);
+}
+
+/* Tablet & mobile: kartu bertumpuk satu kolom */
+@media (max-width: 860px) {
+  .prestasi-home .achievement-list {
+    grid-template-columns: minmax(0, 420px);
+    gap: 16px;
+  }
+}
+
+/* Tombol "Selengkapnya" di bawah tengah section (Prestasi dan Galeri) */
+.section-more {
+  display: flex;
+  justify-content: center;
+}
+
+/* ----- Kartu prestasi (disalin dari halaman Prestasi) ----- */
+/* Daftar kartu prestasi: tersusun ke bawah, lebar 420px (sesuai Figma) */
+.achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;                      /* jarak antar kartu */
+  width: 420px;
+  max-width: 100%;                /* di layar sempit tidak melebihi layar */
   list-style: none;
 }
 
-/* Pembungkus kartu: acuan posisi untuk teks yang ditumpuk di atas foto */
-.prestasi-list figure {
-  position: relative;
-}
-
-/* Foto latar kartu prestasi (foto tidak berisi tulisan) */
-.prestasi-list img {
-  width: 100%;
-  height: 121px;                  /* tinggi kartu sesuai Figma */
-  object-fit: cover;              /* foto memenuhi kartu, dipotong rapi */
-  border: 1px solid var(--line-strong);
-  border-radius: 25px;            /* sudut melengkung sesuai Figma */
-  box-shadow: 0 4px 4px rgba(0, 0, 0, .25);
-}
-
-/* Teks yang ditumpuk di tengah foto (judul juara + nama lomba) */
-.prestasi-list figcaption {
-  position: absolute;
-  inset: 0;                       /* menutupi seluruh foto */
+/* Satu kartu prestasi: poster di kiri, teks di kanan */
+.achievement {
   display: flex;
-  flex-direction: column;
-  align-items: center;            /* teks di tengah secara horizontal */
-  justify-content: center;        /* teks di tengah secara vertikal */
-  gap: 6px;                       /* jarak "JUARA 2" ke nama lomba (sesuai Figma) */
-  padding: 24px;
-  text-align: center;
-  color: #FFFFFF;
-  pointer-events: none;           /* klik tembus ke foto, supaya lightbox tetap jalan */
+  align-items: center;
+  gap: 24px;                      /* jarak poster ke teks */
+  padding: 20px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  transition: box-shadow .2s ease;
 }
 
-/* Tulisan besar "JUARA 2" / "JUARA": putih tebal dengan garis tepi hitam */
-.prestasi-list figcaption strong {
-  font-size: 40px;                /* sesuai Figma */
-  font-weight: 700;
-  line-height: 48px;
-  -webkit-text-stroke: 1px #000;  /* garis tepi huruf */
-  paint-order: stroke fill;       /* garis di belakang isi huruf, huruf tetap tebal */
-  text-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+/* Efek saat kursor di atas kartu: muncul bayangan */
+.achievement:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .1);
 }
 
-/* Nama lomba di bawahnya (contoh: "UNEJ CUP 2025") */
-.prestasi-list figcaption span {
-  font-size: 14px;                /* sesuai Figma */
-  font-weight: 400;
-  line-height: 17px;
-  -webkit-text-stroke: .5px #000;
-  paint-order: stroke fill;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+/* Pembungkus poster: ukurannya tetap, tidak ikut mengecil */
+.achievement figure {
+  flex: none;
 }
 
-/* Tablet: jarak antar kartu dirapatkan */
-@media (max-width: 1024px) {
-  .prestasi-list {
-    gap: 24px;
-  }
+/* Poster prestasi */
+.achievement img {
+  width: 120px;
+  height: 182px;                  /* ukuran poster sesuai Figma */
+  object-fit: cover;
+  border: 1px solid #333;
 }
 
-/* Mobile: kartu bertumpuk satu kolom, tulisan juara dikecilkan sedikit */
+/* Nama prestasi (contoh: "Juara 2 UNEJ CUP") */
+.achievement h3 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Tahun dan tingkat prestasi (contoh: "2025 · Nasional") */
+.achievement p {
+  margin-top: 4px;
+  font-size: 16px;
+  color: var(--gray);
+}
+
+/* Mobile: kartu dan poster dikecilkan */
 @media (max-width: 640px) {
-  /* Satu kartu per baris */
-  .prestasi-list {
-    grid-template-columns: 1fr;
+  /* Kartu: jarak dan ruang dalam dirapatkan */
+  .achievement {
+    gap: 16px;
+    padding: 16px;
   }
 
-  /* Tulisan "JUARA 2" */
-  .prestasi-list figcaption strong {
-    font-size: 32px;
-    line-height: 38px;
+  /* Poster: lebih kecil */
+  .achievement img {
+    width: 96px;
+    height: 146px;
   }
 }
 
@@ -883,11 +854,6 @@ a:focus-visible {
   gap: 12px; /* Jarak antar gambar */
   margin-top: 16px; /* Jarak dari teks motto ke gambar */
   align-items: center;
-}
-
-.footer-logos img {
-  height: 45px; /* Sesuaikan tinggi gambar agar seragam */
-  width: auto;
 }
 
 /* ==========================================================
