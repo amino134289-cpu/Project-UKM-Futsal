@@ -663,10 +663,13 @@ a:focus-visible {
 .prestasi-home {
   min-height: 314px;              /* tinggi minimum sesuai Figma */
   border-color: var(--line);
+  display: flex;
+  justify-content: center;
 }
 
 /* Judul "Prestasi": putih */
 .prestasi-home h2 {
+  text-align: center;
   color: #FFFFFF;
 }
 
@@ -674,7 +677,8 @@ a:focus-visible {
 .prestasi-home .achievement-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 420px));
-  gap: 24px 64px;                 /* jarak antar kartu */
+  justify-content: center;      /* <-- TAMBAHKAN BARIS INI */
+  gap: 210px;
   width: 100%;
 }
 
@@ -702,8 +706,8 @@ a:focus-visible {
 .achievement-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;                      /* jarak antar kartu */
-  width: 420px;
+  gap: 410px;                      /* jarak antar kartu */
+  width: 840px;
   max-width: 100%;                /* di layar sempit tidak melebihi layar */
   list-style: none;
 }
