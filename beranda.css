@@ -10,6 +10,7 @@
   --line-strong: #BDBDBD;   /* warna garis bingkai kartu dan foto */
   --soft: #F2F2F2;          /* abu-abu muda: latar section selang-seling */
   --footer-bg: #222222;     /* warna latar footer */
+  --putih: #FFFFFF;            /* warna putih murni */
 
   /* Jarak kiri-kanan section: 64px di layar 1280px (sesuai Figma),
      dan isi tetap di tengah (lebar 1152px) di layar yang lebih lebar */
@@ -221,7 +222,7 @@ a:focus-visible {
 
 /* Navbar biru gelap (dipakai di Beranda dan Prestasi): tulisan jadi putih */
 .site-header.is-dark {
-  background: var(--navy);
+  background: var(--navy);      /* background navbar */
   color: #ffffff;
 }
 
@@ -286,7 +287,7 @@ a:focus-visible {
   align-items: stretch;
   gap: 24px;                          /* jarak antar isi section */
   padding: 64px var(--pad-x);         /* ruang atas-bawah 64px, kiri-kanan ikut --pad-x */
-  background: #FFFFFF;
+  background: var(--putih);           /* background hero beranda */
   border-bottom: 1px solid var(--line);
 }
 
@@ -320,7 +321,7 @@ a:focus-visible {
     "copy  copy copy";
   row-gap: 32px;
   padding: 48px var(--pad-x) 16px;
-  background: var(--footer-bg);
+  background: var(--footer-bg);     /* background footer */
   color: #FFFFFF;
 }
 
@@ -453,7 +454,7 @@ a:focus-visible {
 
 /* ===== BERANDA: Varian Warna Section ===== */
 
-/* Section berlatar biru gelap (dipakai Prestasi dan CTA) */
+/* Section berlatar biru gelap (background prestasi) */
 .section-dark {
   background: var(--navy);
   color: #FFFFFF;
@@ -461,7 +462,7 @@ a:focus-visible {
 
 /* Section berlatar gradasi biru gelap ke putih (dipakai Tentang Kami) */
 .section-gradient {
-  background: linear-gradient(180deg, var(--navy) 0%, #FFFFFF 100%);
+  background: linear-gradient(180deg, var(--navy) 0%, var(--putih)100%);      /* background tentang kami */
   border-color: #FFFFFF;
 }
 
@@ -775,6 +776,7 @@ a:focus-visible {
 
 /* Section Galeri: tinggi minimum sesuai Figma */
 .galeri-home {
+  background-color: var(--putih);      /* background galeri */
   min-height: 457px;
 }
 
@@ -826,6 +828,7 @@ a:focus-visible {
 
 /* Section ajakan bergabung: isi di tengah, latar biru gelap */
 .cta {
+  background: var(--navy);           /* background ajaakaan bergabung*/
   align-items: center;
   text-align: center;
   min-height: 284px;              /* tinggi minimum sesuai Figma */
